@@ -72,3 +72,72 @@ Fatal error: Cannot override final method Product::getSku() in C:\Users\David\On
 ```
 getSku() is declared final in Product, so PHP does not allow any subclass
 to override it.
+
+## Q3: Polymorphism
+
+### How to run
+    cd q3-polymorphism
+    php index.php
+
+### Output
+```
+Amount: GHS 200.00 | Mobile Money (MTN) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Card ending 1234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Caught: Phone number must be 10 digits starting with 0
+```
+
+### In your README
+checkout() accepts any object that implements PaymentMethod and only calls
+getName() and getFee(). PHP runs the version belonging to the object passed
+in, so each object gives a different result without any change to checkout().
+
+To support a gift voucher, I would add a new class, such as GiftVoucher,
+that implements PaymentMethod, then create an object of it. I would not
+need to change checkout(), the interface or the other payment classes.
+
+
+## Q4: Abstraction
+
+### How to run
+    cd q4-abstraction
+    php index.php
+
+### Output
+```
+Student,Lab 1,Lab 2
+Ama,18,17
+Kofi,15,19
+Esi,20,16
+Records: 3 | Generated on 2026-12-26
+
+Saved to: C:\Users\David\OneDrive\Desktop\dcit201-assignment2-php-22438728\q4-abstraction/output/lab-scores.csv
+
+# Lab Scores
+
+| Student | Lab 1 | Lab 2 |
+| --- | --- | --- |
+| Ama | 18 | 17 |
+| Kofi | 15 | 19 |
+| Esi | 20 | 16 |
+
+Records: 3 | Generated on 2026-12-26
+
+Saved to: C:\Users\David\OneDrive\Desktop\dcit201-assignment2-php-22438728\q4-abstraction/output/lab-scores.md
+
+Caught: Cannot instantiate abstract class ReportExporter
+```
+
+### In your README
+export() is final so that every report follows the same steps: header, rows
+and footer. No subclass can change that order. formatHeader() and formatRow()
+are abstract because each format must supply its own version.
+
+The interface, Exportable, states what an exporter can do, so saveReport()
+accepts any exporter. The abstract class, ReportExporter, holds the shared
+data and steps. The trait, Timestampable, is reusable code for the timestamp
+that any class could use, even an unrelated one.
+
+I used Claude (an AI tool) for the README template, the Q1 to Q4 code and test files, explanations, debugging, and drafts of the written answers.
