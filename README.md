@@ -41,3 +41,34 @@ $studentId is public and readonly because other code may need to read it,
 but it must never change. $scores is private because it must change as
 courses are added, but only through addScore(), which checks each score.
 
+## Q2: Inheritance
+
+### How to run
+    cd q2-inheritance
+    php index.php
+
+### Output
+```
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expires: 2027-06-30
+Fresh Milk 1L (FD-002) - GHS 25.00 | Expires: 2026-11-15
+Electric Kettle (EL-001) - GHS 180.00 | Warranty: 12 months
+Galaxy Phone (PH-001) - GHS 3,500.00 | Warranty: 24 months | Storage: 128 GB
+Rice expired: false
+Milk expired: true
+After 10% discount: Galaxy Phone (PH-001) - GHS 3,150.00 | Warranty: 24 months | Storage: 128 GB
+SmartPhone is a Product: true
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
+```
+
+### In your README
+SmartPhone can use $this->name because it is protected, so subclasses can
+access it. It cannot use $this->sku because $sku is private to Product.
+It can get the value through getSku().
+
+Error when overriding getSku() in FoodItem:
+```
+Fatal error: Cannot override final method Product::getSku() in C:\Users\David\OneDrive\Desktop\dcit201-assignment2-php-22438728\q2-inheritance\FoodItem.php on line 28
+```
+getSku() is declared final in Product, so PHP does not allow any subclass
+to override it.

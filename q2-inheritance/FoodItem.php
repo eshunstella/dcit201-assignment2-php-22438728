@@ -24,4 +24,6 @@ class FoodItem extends Product
     {
         return parent::getSummary() . " | Expires: {$this->expiryDate}";
     }
+
+    public function getSku(): string { return "test"; } // TEST LINE: delete after copying the error
 }
